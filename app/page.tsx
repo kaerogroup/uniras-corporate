@@ -1,3 +1,22 @@
+export const metadata = {
+  "title": "Website, App & Business System Development | UNIRAS",
+  "description": "UNIRAS builds websites, applications, business systems and automation for Malaysian businesses.",
+  "alternates": {
+    "canonical": "https://www.uniras.my/",
+    "languages": {
+      "en-MY": "https://www.uniras.my/",
+      "ms-MY": "https://www.uniras.my/bm"
+    }
+  },
+  "openGraph": {
+    "title": "Website, App & Business System Development | UNIRAS",
+    "description": "UNIRAS builds websites, applications, business systems and automation for Malaysian businesses.",
+    "url": "https://www.uniras.my/",
+    "type": "website",
+    "locale": "en_MY",
+    "siteName": "UNIRAS SDN. BHD."
+  }
+};
 import {SiteHeader,SiteFooter} from "./site-chrome";
 import YearEndSale from "./year-end-sale";
 const capabilities = [["01","Digital Product Engineering","Web applications, PWAs and SaaS products engineered around real operating workflows."],["02","Business Systems","Operational systems, order flows, vendor management, internal tools and automation."],["03","AI and Automation","AI workflows and generative systems applied to defined operational tasks."],["04","Systems Integration and Infrastructure","APIs, payments, notifications, cloud infrastructure, identity and external integrations."]];
