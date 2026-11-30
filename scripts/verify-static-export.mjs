@@ -3,6 +3,8 @@ import path from 'node:path';
 // Static export uses a shared root layout. Set the actual document language
 // on exported Malay pages, including their initial no-JavaScript HTML.
 const routes=[['index.html','en-MY'],['bm.html','ms-MY'],['vendor.html','en-MY'],['bm/vendor.html','ms-MY'],['website.html','en-MY'],['bm/website.html','ms-MY']];
+const serviceSlugs=["system-development","app-development","ecommerce-development","ai-automation","systems-integration"];
+for(const slug of serviceSlugs)routes.push(['services/'+slug+'.html','en-MY'],['bm/services/'+slug+'.html','ms-MY']);
 for(const [file,lang] of routes){
  const fallback=file.replace(/\.html$/,'/index.html');
  const target=[file,fallback].map(x=>path.join('out',x)).find(x=>fs.existsSync(x));
@@ -20,6 +22,7 @@ for(const [file,lang] of routes){
 
  const expected=file==='index.html'?'/':file.replace(/\.html$/,'').replace(/^/,'/');
  if(!html.includes('rel="canonical"')||!html.includes('https://www.uniras.my'+expected)||!html.includes('application/ld+json')||!html.includes('https://www.uniras.my/#organization'))throw new Error('Search metadata missing: '+target);
+ if(file.includes('services/')&&(!html.includes('wa.me/60123533587')||!html.includes('"@type":"Service"')))throw new Error('Service conversion or schema missing: '+target);
  console.log('PASS',target,lang);
 }
 for(const file of ['company-profile-en.pdf','company-profile-bm.pdf','asset banner uniras offer web.png']){
@@ -34,3 +37,6 @@ for(const file of ['robots.txt','sitemap.xml','llms.txt']){
  if(!fs.existsSync(target)||!fs.readFileSync(target,'utf8').includes('https://www.uniras.my'))throw new Error('Missing search discovery asset: '+file);
  console.log('PASS search asset',file);
 }
+
+const sitemap=fs.readFileSync(path.join('out','sitemap.xml'),'utf8');
+for(const slug of serviceSlugs)for(const prefix of ['','/bm'])if(!sitemap.includes('<loc>https://www.uniras.my'+prefix+'/services/'+slug+'</loc>'))throw new Error('Service sitemap missing: '+slug);
