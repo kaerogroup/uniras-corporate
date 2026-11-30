@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import path from 'node:path';
+// Static export uses a shared root layout. Set the actual document language
+// on exported Malay pages, including their initial no-JavaScript HTML.
+const routes=[['index.html','en-MY'],['bm.html','ms-MY'],['vendor.html','en-MY'],['bm/vendor.html','ms-MY']];
+for(const [file,lang] of routes){
+ const fallback=file.replace(/\.html$/,'/index.html');
+ const target=[file,fallback].map(x=>path.join('out',x)).find(x=>fs.existsSync(x));
+ if(!target)throw new Error('Missing exported route: '+file);
+ let html=fs.readFileSync(target,'utf8');
+ if(!/<html\b[^>]*\blang="[^"]+"/i.test(html))throw new Error('Missing HTML language: '+target);
+ html=html.replace(/(<html\b[^>]*\blang=")[^"]+"/i,'$1'+lang+'"');
+ fs.writeFileSync(target,html);
+ if(!html.includes('lang="'+lang+'"')||!html.includes('unified-header')||!html.includes('unified-footer'))throw new Error('Export verification failed: '+target);
+ if(file==='index.html'||file==='bm.html'){
+  if(!html.includes('RM599')||!html.includes('wa.me/60123533587'))throw new Error('Campaign regression: '+target);
+ }
+ console.log('PASS',target,lang);
+}
+for(const file of ['company-profile-en.pdf','company-profile-bm.pdf','asset banner uniras offer web.png']){
+ const target=path.join('out',file);
+ if(!fs.existsSync(target)||fs.statSync(target).size===0)throw new Error('Missing static asset: '+file);
+ if(file.endsWith('.pdf')&&fs.readFileSync(target).subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF: '+file);
+ console.log('PASS asset',file,fs.statSync(target).size);
+}
