@@ -166,3 +166,9 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.6}
 
 /* Compact service navigation and detail titles */
 .service-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:24px}.service-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650;font-size:14px;color:var(--brand-navy);text-decoration:underline;text-underline-offset:3px}.service-links a:hover{color:var(--brand-red)}.service-title{font-size:var(--type-display);line-height:1.12;letter-spacing:-.045em;max-width:24ch;margin:12px 0 20px}
+
+/* V1.1: preserve approved visual scale; name existing text and icon roles. */
+:root{--type-body:1rem;--type-lead:1.125rem;--type-caption:.75rem;--type-label:.875rem;--type-control:.9375rem;--weight-medium:650;--weight-heading:750;--icon-sm:16px;--icon-md:20px;--icon-lg:24px;--target-control:44px}
+body{font-size:var(--type-body)}.eyebrow,.section-kicker{font-size:var(--type-caption)}.button{font-size:var(--type-control)}.unified-footer h2,.unified-footer p,.unified-footer>div>a:not(.brand){font-size:var(--type-label)}.ui-icon{display:inline-block;flex-shrink:0;vertical-align:middle}.mobile-menu-toggle{min-width:var(--target-control);min-height:var(--target-control)}
+:where(details)>summary{cursor:pointer}details[open]>summary{color:var(--brand-navy)}
+@media(forced-colors:active){:where(a,button,summary):focus-visible{outline:2px solid Highlight;outline-offset:3px}.language-switch .active{border:1px solid Highlight}}
