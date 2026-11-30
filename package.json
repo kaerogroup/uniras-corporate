@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/optimize-assets.mjs && next dev",
     "prebuild": "node scripts/materialize-profiles.mjs",
-    "build": "next build && node scripts/verify-static-export.mjs",
+    "build": "node scripts/optimize-assets.mjs && next build && node scripts/verify-static-export.mjs",
     "start": "next start",
     "lint": "eslint ."
   },
   "dependencies": {
     "next": "16.0.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@types/node": "^22",
