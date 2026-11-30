@@ -3,6 +3,7 @@ import "./globals.css";
 import "./product-cta.css";
 import "./corporate-v2.css";
 import "./brand-system.css";
+import ConversionEvents from "./conversion-events";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uniras.my"),
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-MY">
-      <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.uniras.my/#organization","name":"UNIRAS SDN. BHD.","url":"https://www.uniras.my/","logo":"https://www.uniras.my/brand/uniras-logo.svg","email":"uniras.capital@gmail.com","telephone":"+60123533587","identifier":"1478108T / 202201032411","description":"Malaysian technology company developing websites, applications, digital products, business systems and automation."},{"@type":"WebSite","@id":"https://www.uniras.my/#website","url":"https://www.uniras.my/","name":"UNIRAS","publisher":{"@id":"https://www.uniras.my/#organization"},"inLanguage":["en-MY","ms-MY"]}]}).replace(/</g,"\\u003c")}}/>{children}</body>
+      <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.uniras.my/#organization","name":"UNIRAS SDN. BHD.","url":"https://www.uniras.my/","logo":"https://www.uniras.my/brand/uniras-logo.svg","email":"uniras.capital@gmail.com","telephone":"+60123533587","identifier":"1478108T / 202201032411","description":"Malaysian technology company developing websites, applications, digital products, business systems and automation."},{"@type":"WebSite","@id":"https://www.uniras.my/#website","url":"https://www.uniras.my/","name":"UNIRAS","publisher":{"@id":"https://www.uniras.my/#organization"},"inLanguage":["en-MY","ms-MY"]}]}).replace(/</g,"\\u003c")}}/>{children}<ConversionEvents/></body>
     </html>
   );
 }
