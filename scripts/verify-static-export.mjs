@@ -17,6 +17,9 @@ for(const [file,lang] of routes){
   if(!html.includes('RM599')||!html.includes('wa.me/60123533587'))throw new Error('Campaign regression: '+target);
  }
  if(sales&&(!html.includes('/brand/uniras-logo.svg')||!html.includes('asset%20banner%20uniras%20offer%20web.png')||!html.includes('Web hosting')&&!html.includes('Web Hosting')&&!html.includes('web hosting')))throw new Error('Sales page regression: '+target);
+
+ const expected=file==='index.html'?'/':file.replace(/\.html$/,'').replace(/^/,'/');
+ if(!html.includes('rel="canonical"')||!html.includes('https://www.uniras.my'+expected)||!html.includes('application/ld+json')||!html.includes('https://www.uniras.my/#organization'))throw new Error('Search metadata missing: '+target);
  console.log('PASS',target,lang);
 }
 for(const file of ['company-profile-en.pdf','company-profile-bm.pdf','asset banner uniras offer web.png']){
@@ -24,4 +27,10 @@ for(const file of ['company-profile-en.pdf','company-profile-bm.pdf','asset bann
  if(!fs.existsSync(target)||fs.statSync(target).size===0)throw new Error('Missing static asset: '+file);
  if(file.endsWith('.pdf')&&fs.readFileSync(target).subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF: '+file);
  console.log('PASS asset',file,fs.statSync(target).size);
+}
+
+for(const file of ['robots.txt','sitemap.xml','llms.txt']){
+ const target=path.join('out',file);
+ if(!fs.existsSync(target)||!fs.readFileSync(target,'utf8').includes('https://www.uniras.my'))throw new Error('Missing search discovery asset: '+file);
+ console.log('PASS search asset',file);
 }
