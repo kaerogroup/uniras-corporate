@@ -1,3 +1,22 @@
+export const metadata = {
+  "title": "Pembangunan Website, Aplikasi & Sistem Perniagaan | UNIRAS",
+  "description": "UNIRAS membangunkan website, aplikasi, sistem perniagaan dan automasi untuk perniagaan di Malaysia.",
+  "alternates": {
+    "canonical": "https://www.uniras.my/bm",
+    "languages": {
+      "en-MY": "https://www.uniras.my/",
+      "ms-MY": "https://www.uniras.my/bm"
+    }
+  },
+  "openGraph": {
+    "title": "Pembangunan Website, Aplikasi & Sistem Perniagaan | UNIRAS",
+    "description": "UNIRAS membangunkan website, aplikasi, sistem perniagaan dan automasi untuk perniagaan di Malaysia.",
+    "url": "https://www.uniras.my/bm",
+    "type": "website",
+    "locale": "ms_MY",
+    "siteName": "UNIRAS SDN. BHD."
+  }
+};
 import {SiteHeader,SiteFooter} from "../site-chrome";
 import YearEndSale from "../year-end-sale";
 const capabilities=[["01","Kejuruteraan Produk Digital","Aplikasi web, PWA dan produk SaaS yang dibina berasaskan aliran operasi sebenar."],["02","Sistem Perniagaan","Sistem operasi, aliran pesanan, pengurusan vendor, alat dalaman dan automasi."],["03","AI dan Automasi","Aliran kerja AI dan sistem generatif digunakan untuk tugasan operasi yang ditetapkan."],["04","Persepaduan Sistem dan Infrastruktur","API, pembayaran, notifikasi, infrastruktur awan, identiti dan persepaduan luaran."]];
