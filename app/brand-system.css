@@ -1,0 +1,37 @@
+/* Provisional corporate tokens: lock after original logo verification. */
+:root {
+ --brand-navy:#09243b; --brand-red:#c90026; --brand-dark:#0b1119;
+ --surface:#fff; --surface-subtle:#f6f7f9; --text-primary:#09243b; --text-secondary:#475467; --border:#dfe3e7;
+ --success:#067647; --warning:#b54708; --error:#b42318; --info:#175cd3;
+ --ink:var(--text-primary); --muted:var(--text-secondary); --line:var(--border); --paper:var(--surface-subtle); --white:var(--surface); --dark:var(--brand-dark); --accent:var(--brand-navy);
+ --font-body:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --type-display:clamp(2.25rem,5vw,4rem); --type-h2:clamp(1.75rem,3.5vw,2.5rem); --type-h3:clamp(1.25rem,2vw,1.5rem);
+ --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px;
+ --radius-control:8px; --radius-panel:12px; --focus:#175cd3; --action-hover:#174461; --action-active:#061826;
+}
+body{font-family:var(--font-body);font-size:16px;line-height:1.6}
+.hero h1{font-size:var(--type-display);line-height:1.08;letter-spacing:-.045em;font-weight:750}
+.hero-copy{font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.65}
+.intro h2,.section-heading h2,.contact h2{font-size:var(--type-h2);line-height:1.15;letter-spacing:-.035em}
+.capability h3,.engagement h3,.evidence-grid h3,.standards-grid h3{font-size:var(--type-h3);line-height:1.25}
+.section{padding-block:clamp(48px,7vw,96px)}
+.hero-actions{flex-wrap:wrap;gap:var(--space-3)}
+.button,.nav-cta,.product-cta{border-radius:var(--radius-control);min-height:44px;font-weight:650}
+.button{font-size:15px;padding:12px 18px;line-height:1.4}
+.primary{background:var(--brand-navy);border-color:var(--brand-navy)}
+.primary:hover{background:var(--action-hover);border-color:var(--action-hover)}
+.primary:active{background:var(--action-active);border-color:var(--action-active)}
+.secondary:active{background:#e8eef5}
+.contact{background:var(--brand-navy)}
+.contact .hero-actions{min-width:0}
+.contact-button{white-space:normal;overflow-wrap:anywhere}
+.contact-button:hover{background:#e8eef5;border-color:#e8eef5}
+.contact-button:active{background:#dce5ef}
+:where(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.contact :where(a,button):focus-visible,.products-section :where(a,button):focus-visible,.standards-section :where(a,button):focus-visible{outline-color:#9ac5ff}
+:where(button,input,select,textarea):disabled{opacity:.6;cursor:not-allowed}
+.site-header .language-switch .active{background:var(--brand-navy)}
+.panel-label,.panel-row span,.capability>span,.process-step span,.trust-number,.evidence-grid article>span,.credentials-grid span{color:var(--text-secondary)}
+@media(max-width:800px){.hero h1{font-size:var(--type-display)}.hero-actions{flex-wrap:wrap}.contact .hero-actions{width:100%}}
+@media(max-width:480px){.hero-actions{width:100%}.contact .button{width:100%}.hero h1{font-size:clamp(2.25rem,9vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
