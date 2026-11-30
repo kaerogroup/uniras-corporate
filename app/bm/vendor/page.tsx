@@ -2,9 +2,25 @@ import {SiteHeader,SiteFooter} from "../../site-chrome";
 import styles from "../../vendor/vendor.module.css";
 
 export const metadata = {
-  title: "Pendaftaran Vendor | UNIRAS SDN. BHD.",
-  description: "Maklumat korporat dan perolehan untuk pendaftaran UNIRAS SDN. BHD. sebagai vendor teknologi.",
+  "title": "Pendaftaran Vendor | UNIRAS SDN. BHD.",
+  "description": "Maklumat korporat dan perolehan bagi pendaftaran UNIRAS sebagai vendor teknologi.",
+  "alternates": {
+    "canonical": "https://www.uniras.my/bm/vendor",
+    "languages": {
+      "en-MY": "https://www.uniras.my/vendor",
+      "ms-MY": "https://www.uniras.my/bm/vendor"
+    }
+  },
+  "openGraph": {
+    "title": "Pendaftaran Vendor | UNIRAS SDN. BHD.",
+    "description": "Maklumat korporat dan perolehan bagi pendaftaran UNIRAS sebagai vendor teknologi.",
+    "url": "https://www.uniras.my/bm/vendor",
+    "type": "website",
+    "locale": "ms_MY",
+    "siteName": "UNIRAS SDN. BHD."
+  }
 };
+
 
 const categories = ["Pembangunan Perisian","Pembangunan Aplikasi","Kejuruteraan Produk Digital","Sistem Perniagaan","Persepaduan Sistem","AI dan Automasi","Pengkomputeran Awan dan Persepaduan API"];
 const readiness = [

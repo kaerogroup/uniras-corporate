@@ -2,9 +2,25 @@ import {SiteHeader,SiteFooter} from "../site-chrome";
 import styles from "./vendor.module.css";
 
 export const metadata = {
-  title: "Vendor Registration | UNIRAS SDN. BHD.",
-  description: "Corporate and procurement information for registering UNIRAS SDN. BHD. as a technology vendor.",
+  "title": "Vendor Registration | UNIRAS SDN. BHD.",
+  "description": "Corporate and procurement information for registering UNIRAS as a technology vendor.",
+  "alternates": {
+    "canonical": "https://www.uniras.my/vendor",
+    "languages": {
+      "en-MY": "https://www.uniras.my/vendor",
+      "ms-MY": "https://www.uniras.my/bm/vendor"
+    }
+  },
+  "openGraph": {
+    "title": "Vendor Registration | UNIRAS SDN. BHD.",
+    "description": "Corporate and procurement information for registering UNIRAS as a technology vendor.",
+    "url": "https://www.uniras.my/vendor",
+    "type": "website",
+    "locale": "en_MY",
+    "siteName": "UNIRAS SDN. BHD."
+  }
 };
+
 
 const categories = ["Software Development","Application Development","Digital Product Engineering","Business Systems","Systems Integration","AI and Automation","Cloud and API Integration"];
 const readiness = [
