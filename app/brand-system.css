@@ -139,3 +139,25 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.6}
 .detail-block .intro-grid{grid-template-columns:1fr;gap:12px}
 .detail-block .intro-copy{color:var(--muted)}
 @media(max-width:800px){.why-grid{grid-template-columns:1fr;gap:12px}.why-grid article{padding:18px}.compact-corporate-hero h1{max-width:22ch}.detail-block .section-heading{grid-template-columns:1fr}}
+
+/* Header controls: distinct, readable language and navigation actions. */
+.unified-header .header-controls{flex-shrink:0;gap:12px}
+.unified-header .language-switch{flex-shrink:0;padding:3px;gap:2px;background:var(--surface);border-color:var(--border);border-radius:8px}
+.unified-header .language-switch>a,.unified-header .language-switch>span{min-width:36px;height:36px;font-size:12px;border-radius:5px;letter-spacing:.02em}
+.unified-header .language-switch>a:hover{background:var(--surface-subtle);color:var(--brand-navy)}
+.unified-header .mobile-menu-toggle{flex-shrink:0;width:44px;height:44px}
+.unified-header .mobile-menu-toggle[aria-expanded="true"]{background:var(--surface-subtle);border-color:var(--brand-navy)}
+@media(max-width:1100px){
+.unified-header .mobile-menu-toggle{display:inline-flex}
+.unified-header .unified-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:0 0 var(--radius-panel) var(--radius-panel);padding:var(--space-4);box-shadow:0 12px 28px #011f3412;flex-direction:column;align-items:stretch;gap:4px}
+.unified-header .unified-nav.is-open{display:flex}
+.unified-header .unified-nav>a:not(.nav-cta),.unified-header .unified-nav>.nav-cta{display:flex;align-items:center;min-height:44px;padding:10px 12px}
+.unified-header .unified-nav>.nav-cta{margin-top:8px;background:var(--brand-navy);color:var(--white);justify-content:center}
+}
+@media(max-width:480px){
+.unified-header .header-controls{gap:8px}
+.unified-header{height:72px;gap:8px}
+.unified-header .official-brand-logo{width:clamp(112px,38vw,156px)}
+.unified-header .language-switch>a,.unified-header .language-switch>span{min-width:32px;height:38px;font-size:12px}
+}
+@media(max-width:340px){.unified-header .header-controls{gap:6px}.unified-header .official-brand-logo{width:112px}}
