@@ -1,6 +1,7 @@
+import {demo} from "./generated-image";
 import styles from "./year-end-sale.module.css";
 function Demo({bm}:{bm:boolean}){
- return <figure className={styles.demo}><img className={styles.heroImage} src="/asset%20banner%20uniras%20offer%20web.png" alt={bm?"Contoh website Tadika Tunas Ceria pada laptop dan telefon pintar":"Tadika Tunas Ceria example website on laptop and smartphone"} decoding="async" fetchPriority="high"/><figcaption>{bm?"Contoh reka bentuk website":"Illustrative website design"}</figcaption></figure>;
+ return <figure className={styles.demo}><img className={styles.heroImage} src={`/brand/website-demo-${demo.widths[demo.widths.length-1]}.webp`} srcSet={demo.widths.map(w=>`/brand/website-demo-${w}.webp ${w}w`).join(", ")} sizes="(max-width: 800px) 90vw, 600px" width={demo.width} height={demo.height} alt={bm?"Contoh website Tadika Tunas Ceria pada laptop dan telefon pintar":"Tadika Tunas Ceria example website on laptop and smartphone"} decoding="async" fetchPriority="high"/><figcaption>{bm?"Contoh reka bentuk website":"Illustrative website design"}</figcaption></figure>;
 }
 export default function YearEndSale({bm=false}:{bm?:boolean}){
  const message=bm?"Salam UNIRAS, saya berminat dengan pakej website Early Bird RM599 termasuk web hosting. Boleh semak ketersediaan pakej?":"Hello UNIRAS, I am interested in the RM599 Early Bird website package including web hosting. Is it available?";

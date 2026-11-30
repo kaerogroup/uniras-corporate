@@ -7,6 +7,7 @@ import ConversionEvents from "./conversion-events";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uniras.my"),
+  icons: {icon:[{url:"/brand/icon-48.png",sizes:"48x48",type:"image/png"}],apple:[{url:"/brand/icon-180.png",sizes:"180x180"}]},
   title: "UNIRAS SDN. BHD.: Digital Products, Applications and Business Systems",
   description:
     "UNIRAS SDN. BHD. is a Malaysian technology company building digital products, business applications, operational systems and automation.",

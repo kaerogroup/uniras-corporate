@@ -18,7 +18,7 @@ for(const [file,lang] of routes){
  if(file==='index.html'||file==='bm.html'||sales){
   if(!html.includes('RM599')||!html.includes('wa.me/60123533587'))throw new Error('Campaign regression: '+target);
  }
- if(sales&&(!html.includes('/brand/uniras-logo.svg')||!html.includes('asset%20banner%20uniras%20offer%20web.png')||!html.includes('Web hosting')&&!html.includes('Web Hosting')&&!html.includes('web hosting')))throw new Error('Sales page regression: '+target);
+ if(sales&&(!html.includes('/brand/uniras-logo.svg')||!html.includes('/brand/website-demo-')||!html.includes('Web hosting')&&!html.includes('Web Hosting')&&!html.includes('web hosting')))throw new Error('Sales page regression: '+target);
 
  const expected=file==='index.html'?'/':file.replace(/\.html$/,'').replace(/^/,'/');
  if(!html.includes('rel="canonical"')||!html.includes('https://www.uniras.my'+expected)||!html.includes('application/ld+json')||!html.includes('https://www.uniras.my/#organization'))throw new Error('Search metadata missing: '+target);
@@ -40,3 +40,8 @@ for(const file of ['robots.txt','sitemap.xml','llms.txt']){
 
 const sitemap=fs.readFileSync(path.join('out','sitemap.xml'),'utf8');
 for(const slug of serviceSlugs)for(const prefix of ['','/bm'])if(!sitemap.includes('<loc>https://www.uniras.my'+prefix+'/services/'+slug+'</loc>'))throw new Error('Service sitemap missing: '+slug);
+
+for(const size of [48,180,192,512])if(!fs.existsSync(path.join('out','brand','icon-'+size+'.png')))throw new Error('Missing icon '+size);
+const variants=fs.readdirSync(path.join('out','brand')).filter(f=>/^website-demo-\d+\.webp$/.test(f));
+if(!variants.length)throw new Error('Missing optimized campaign images');
+for(const f of variants){const bytes=fs.statSync(path.join('out','brand',f)).size;console.log('Optimized',f,bytes);if(bytes>=fs.statSync(path.join('out','asset banner uniras offer web.png')).size)throw new Error('Optimized image exceeds source size');}
