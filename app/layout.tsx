@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./product-cta.css";
 import "./corporate-v2.css";
+import "./brand-system.css";
 
 export const metadata: Metadata = {
   title: "UNIRAS SDN. BHD.: Digital Products, Applications and Business Systems",
