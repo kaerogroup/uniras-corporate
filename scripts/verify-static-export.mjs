@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 // Static export uses a shared root layout. Set the actual document language
 // on exported Malay pages, including their initial no-JavaScript HTML.
-const routes=[['index.html','en-MY'],['bm.html','ms-MY'],['vendor.html','en-MY'],['bm/vendor.html','ms-MY']];
+const routes=[['index.html','en-MY'],['bm.html','ms-MY'],['vendor.html','en-MY'],['bm/vendor.html','ms-MY'],['website.html','en-MY'],['bm/website.html','ms-MY']];
 for(const [file,lang] of routes){
  const fallback=file.replace(/\.html$/,'/index.html');
  const target=[file,fallback].map(x=>path.join('out',x)).find(x=>fs.existsSync(x));
@@ -11,10 +11,12 @@ for(const [file,lang] of routes){
  if(!/<html\b[^>]*\blang="[^"]+"/i.test(html))throw new Error('Missing HTML language: '+target);
  html=html.replace(/(<html\b[^>]*\blang=")[^"]+"/i,'$1'+lang+'"');
  fs.writeFileSync(target,html);
- if(!html.includes('lang="'+lang+'"')||!html.includes('unified-header')||!html.includes('unified-footer'))throw new Error('Export verification failed: '+target);
- if(file==='index.html'||file==='bm.html'){
+ const sales=file.endsWith('website.html');
+ if(!html.includes('lang="'+lang+'"')||(!sales&&(!html.includes('unified-header')||!html.includes('unified-footer'))))throw new Error('Export verification failed: '+target);
+ if(file==='index.html'||file==='bm.html'||sales){
   if(!html.includes('RM599')||!html.includes('wa.me/60123533587'))throw new Error('Campaign regression: '+target);
  }
+ if(sales&&(!html.includes('/brand/uniras-logo.svg')||!html.includes('asset%20banner%20uniras%20offer%20web.png')||!html.includes('Web hosting')&&!html.includes('Web Hosting')&&!html.includes('web hosting')))throw new Error('Sales page regression: '+target);
  console.log('PASS',target,lang);
 }
 for(const file of ['company-profile-en.pdf','company-profile-bm.pdf','asset banner uniras offer web.png']){
