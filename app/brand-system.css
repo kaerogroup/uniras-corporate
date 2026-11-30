@@ -163,3 +163,6 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.6}
 @media(max-width:340px){.unified-header .header-controls{gap:6px}.unified-header .official-brand-logo{width:112px}}
 
 @media(min-width:1101px){.unified-header .unified-nav{order:-1}}
+
+/* Compact service navigation and detail titles */
+.service-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:24px}.service-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650;font-size:14px;color:var(--brand-navy);text-decoration:underline;text-underline-offset:3px}.service-links a:hover{color:var(--brand-red)}.service-title{font-size:var(--type-display);line-height:1.12;letter-spacing:-.045em;max-width:24ch;margin:12px 0 20px}
